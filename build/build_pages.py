@@ -27,12 +27,12 @@ PRODUCTS = build_data.PRODUCTS
 # ============================================================
 BENEFITS = {
     "UTC": [
-        ("Slim", "20 cm chassis", "Hidden ceiling install — fits in any plenum void above the false ceiling. Zero floor footprint."),
-        ("Quiet", "39 to 50 dB(A)", "Inverter compressor, multiple shock-absorbing mounts, metal cast motor with Japan NSK bearing."),
+        ("Slim", "201 mm chassis", "Hidden ceiling install — the studio models are 201 mm tall. Zero floor footprint."),
+        ("Quiet", "37 to 50 dB(A)", "Inverter compressor, multiple shock-absorbing mounts, metal cast motor with Japan NSK bearing."),
         ("Smart", "WiFi App + RS485 BMS", "Adjust setpoint and monitor humidity from anywhere. RS485 Modbus integration with any BMS."),
         ("Sterile", "UV-C lamp included", "Eliminates 99.9% of bacteria and viruses in the airstream. Hospital-grade air handling."),
         ("Whole-house", "Ducted distribution", "One unit serves multiple rooms. 80–100 Pa static pressure for residential and commercial duct runs."),
-        ("Reliable", "Auto pump, 1.8 m head", "Continuous drainage, water-leak sensor port, fault-indicator output, emergency stop button."),
+        ("Reliable", "Auto pump, 1.4 m head", "Continuous drainage, water-leak sensor port, fault-indicator output, emergency stop button."),
     ],
     "GEC": [
         ("Commercial scale", "68 to 550 L/day", "Single chassis covers 800 to 5,000 sq ft with high-static-pressure ducted distribution."),
@@ -87,8 +87,9 @@ BENEFITS = {
 # ============================================================
 # Helpers (re-implemented for the new template)
 # ============================================================
-def find_related(current_slug, current_series, n=3):
-    return [p for p in PRODUCTS if p["series"] == current_series and p["slug"] != current_slug][:n]
+def find_related(current_slug, current_series, n=None):
+    related = [p for p in PRODUCTS if p["series"] == current_series and p["slug"] != current_slug]
+    return related if n is None else related[:n]
 
 def slug_to_path(slug):
     return f"products/{slug}.html"
@@ -111,6 +112,8 @@ def jsonld(product):
         "url": f"{SITE_URL}/{slug_to_path(product['slug'])}",
         "sku": product["model"],
     }
+    if product.get("catalogue_url"):
+        data["sameAs"] = product["catalogue_url"]
     if product.get("price_usd"):
         data["offers"] = {
             "@type": "Offer",
@@ -136,7 +139,8 @@ def breadcrumb_jsonld(product):
 # ============================================================
 def build_page(product):
     s = SERIES[product["series"]]
-    related = find_related(product["slug"], product["series"], 3)
+    related = find_related(product["slug"], product["series"])
+    catalogue_url = product.get("catalogue_url", "https://dba.sg")
     series_models = [p for p in PRODUCTS if p["series"] == product["series"]]
 
     title = f"{product['model']} · {s['name']} Dehumidifier | Ervee"
@@ -408,7 +412,7 @@ def build_page(product):
           <p class="ph-banner-eyebrow">DBA Electric Pte. Ltd.</p>
           <h2>Engineered in Singapore.<br />Distributed worldwide.</h2>
           <p>Every {product['model']} is built to international standards by DBA — a humidity-control specialist with two decades of manufacturing experience. Ervee distributes the full range to dealers, OEM partners, and direct buyers worldwide.</p>
-          <a href="https://dba.sg" target="_blank" rel="noopener" class="btn-pill outline">Visit dba.sg ↗</a>
+          <a href="{catalogue_url}" target="_blank" rel="noopener" class="btn-pill outline">Visit dba.sg ↗</a>
         </div>
       </div>
     </div>
