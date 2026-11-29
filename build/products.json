@@ -5,6 +5,16 @@
     "series": "UTC"
   },
   {
+    "slug": "dba-utc22",
+    "model": "DBA-UTC22",
+    "series": "UTC"
+  },
+  {
+    "slug": "dba-utc55",
+    "model": "DBA-UTC55",
+    "series": "UTC"
+  },
+  {
     "slug": "dba-utc68",
     "model": "DBA-UTC68",
     "series": "UTC"

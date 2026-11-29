@@ -19,7 +19,7 @@
   <meta name="twitter:image" content="https://www.ervee.com/images/ceiling-dba-utc120-1.jpg" />
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://www.ervee.com/#kenny-wong","name":"Kenny Wong","url":"https://www.linkedin.com/in/kenny-w-2020","sameAs":["https://www.linkedin.com/in/kenny-w-2020"]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Static pressure budgets for ducted dehumidifiers","image":"https://www.ervee.com/images/ceiling-dba-utc120-1.jpg","author":{"@id":"https://www.ervee.com/#kenny-wong"},"publisher":{"@type":"Organization","name":"Ervee","logo":{"@type":"ImageObject","url":"https://www.ervee.com/images/logo-ervee.svg"}},"datePublished":"2026-01-16","dateModified":"2026-05-18","mainEntityOfPage":"https://www.ervee.com/blog/ducting-static-pressure-design.html"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Static pressure budgets for ducted dehumidifiers","image":"https://www.ervee.com/images/ceiling-dba-utc120-1.jpg","author":{"@id":"https://www.ervee.com/#kenny-wong"},"publisher":{"@type":"Organization","name":"Ervee","logo":{"@type":"ImageObject","url":"https://www.ervee.com/images/logo-ervee.svg"}},"datePublished":"2026-01-16","dateModified":"2026-11-29","mainEntityOfPage":"https://www.ervee.com/blog/ducting-static-pressure-design.html"}</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -85,8 +85,8 @@
 
       <table>
         <tr><th>Model</th><th>Airflow at rated ESP</th><th>Max ESP</th></tr>
-        <tr><td>DBA-UTC68</td><td>500 CMH</td><td>30 Pa</td></tr>
-        <tr><td>DBA-UTC120</td><td>890 CMH</td><td>40 Pa</td></tr>
+        <tr><td>DBA-UTC68</td><td>500 CMH</td><td>100 Pa</td></tr>
+        <tr><td>DBA-UTC120</td><td>890 CMH</td><td>100 Pa</td></tr>
         <tr><td>DBA-GEC68LD-HP</td><td>500 CMH</td><td>80 Pa</td></tr>
         <tr><td>DBA-GEC145LD-HP</td><td>1,200 CMH</td><td>120 Pa</td></tr>
         <tr><td>DBA-GEC280LD</td><td>1,700 CMH</td><td>150 Pa</td></tr>
@@ -112,16 +112,17 @@
 
       <h2>A worked example</h2>
 
-      <p>A DBA-UTC120 (40 Pa ESP) serving an open-plan office. Trunk is 4 m of 250 mm flex with three 90° bends. Two branches at 200 mm flex, each 3 m with two bends, ending in a 4-way diffuser. Return is 600 × 200 mm via a filtered grille.</p>
+      <p>A DBA-UTC120 (100 Pa ESP) serving an open-plan office. Trunk is 4 m of 250 mm flex with three 90° bends. Two branches at 200 mm flex, each 3 m with two bends, ending in a 4-way diffuser. Return is 600 × 200 mm via a filtered grille.</p>
 
       <p>Budget:</p>
 
       <ul>
         <li>Trunk friction: 4 m × 2 Pa/m = 8 Pa</li>
-        <li>Trunk bends: 3 × 12 Pa = 36 Pa — already over budget</li>
+        <li>Trunk bends: 3 × 12 Pa = 36 Pa</li>
+        <li>Loaded return filter: up to 60 Pa</li>
       </ul>
 
-      <p>This will not work. Either change the trunk to rigid (4 m × 0.75 Pa/m + 3 × 4 Pa = 15 Pa), or pick a unit with higher ESP. A DBA-GEC68LD-HP at 80 Pa ESP is the cleaner solution if rated capacity is met by 68 L/day instead of 120 L/day.</p>
+      <p>The trunk alone is 44 Pa, inside the UTC120's 100 Pa. Add a loaded return filter and the budget is gone before the branches are counted. Change the trunk to rigid (4 m × 0.75 Pa/m + 3 × 4 Pa = 15 Pa) and the same filter still fits.</p>
 
       <figure>
         <img loading="lazy" decoding="async" src="../images/ceiling-dba-gec145ld-2.jpg" alt="DBA-GEC145LD-HP ducted ceiling unit detail" />

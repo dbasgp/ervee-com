@@ -517,6 +517,11 @@ nav {
   color: var(--navy);
   letter-spacing: 0.04em;
 }
+.rl-spec a {
+  border-bottom: 1px solid rgba(41, 54, 123, 0.35);
+  padding-bottom: 1px;
+}
+.rl-spec a:hover { border-bottom-color: var(--navy); }
 .rl-arrow {
   font-size: 1.6rem;
   color: var(--navy);

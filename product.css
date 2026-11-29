@@ -532,7 +532,7 @@ body.product-page { padding-top: 0; }
 .ph-related { padding: 100px 0; background: #fff; }
 .ph-related-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 18px;
 }
 .related-card {
